@@ -1,0 +1,3 @@
+# The recipe card. Rebuild the box anywhere with:  python -m pip install -r requirements.txt
+# The labs use only Python itself. pytest runs `make check`.
+pytest==9.2.0

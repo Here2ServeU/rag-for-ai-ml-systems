@@ -1,0 +1,22 @@
+[
+  {"q": "How many days of vacation leave do staff get each year?", "page": 2, "must": "18"},
+  {"q": "How long before a trip do I ask for time off?", "page": 2, "must": "two weeks"},
+  {"q": "Can I carry unused holiday days into the next year?", "page": 2, "must": "5"},
+  {"q": "When does the shop open?", "page": 1, "must": "9:00"},
+  {"q": "Is the shop open on Sunday?", "page": 1, "must": "shut"},
+  {"q": "How long does a customer have to return a bike?", "page": 4, "must": "30 days"},
+  {"q": "Must they show the receipt for a refund?", "page": 4, "must": "receipt"},
+  {"q": "What happens when a returned bike has damage?", "page": 4, "must": "store credit"},
+  {"q": "What does BK-204 cost?", "page": 5, "must": "$25"},
+  {"q": "What does BK-310 cost?", "page": 5, "must": "$40"},
+  {"q": "What does BK-415 cost?", "page": 5, "must": "$15"},
+  {"q": "How long is the promise on a repair?", "page": 5, "must": "90 day"},
+  {"q": "Must a customer wear a helmet on a test ride?", "page": 6, "must": "helmet"},
+  {"q": "How many minutes can a test ride last?", "page": 6, "must": "20 minutes"},
+  {"q": "I feel ill. When do I call the shop?", "page": 7, "must": "8:00"},
+  {"q": "When do I need a note from a doctor?", "page": 7, "must": "3 sick days"},
+  {"q": "How many days do we keep lost items?", "page": 9, "must": "60 days"},
+  {"q": "Do we give lost things to a charity?", "page": 9, "must": "charity"},
+  {"q": "What discount do I get on parts?", "page": 10, "must": "20 percent"},
+  {"q": "Does the discount work on new bikes?", "page": 10, "must": "does not"}
+]
