@@ -23,4 +23,4 @@ And if the page isn't in the book, the best answer is "I don't know."
 **Where the picture stops being true.** A librarian understands your question. A search only compares numbers, so product codes
 and names often need an exact word search too.
 
-**Try this today.** Do [START-HERE.md](../START-HERE.md), then open Lesson 1.1.
+**Try this today.** Do [START-HERE.md](../START-HERE.md), then open [Lesson 1](../lesson-01-closed-book-open-book/README.md).

@@ -77,3 +77,8 @@ def score(lessons, number, work):
     if not all((work / name).exists() for name in files):
         return None
     return check(work)
+
+
+def folder_name(number):
+    """The folder that belongs to a lesson: 1 -> lesson-01-..."""
+    return next(ROOT.glob(f"lesson-{int(number):02d}-*")).name

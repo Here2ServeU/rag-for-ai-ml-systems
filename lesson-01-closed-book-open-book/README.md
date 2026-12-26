@@ -1,32 +1,30 @@
-# Lesson 1.1: Closed Book, Open Book
+# Lesson 1: Closed Book, Open Book
 
-**Stage 1: Give It the Book** · 20 minutes · free and offline, on your own computer
+20 minutes · free and offline, on your own computer
 
 > **Core idea:** Don't make it remember. Let it look.
 
+**Before you start:** finish [START-HERE.md](../START-HERE.md). Open the course in VS Code, then open its terminal.
+In the terminal, look for `(.venv)` at the start of your prompt. Not there? [Turn on your box](../START-HERE.md#turn-on-your-box).
 **Remember this?** Why can an LLM sound sure and be wrong? *(It picks likely words. It does not check facts.)*
+Every command works on Mac and Windows, typed exactly as written, from the course folder.
 
 ## The story
 
 Two students take a test. One must remember everything. The other may open the book. The second one can also
 show you the page.
 
-## The three steps
+**Your station:** the first one. You **open the book**.
 
-| Step | What you do |
-|---|---|
-| **1.** | Find the right page |
-| **2.** | Give it to the model |
-| **3.** | Answer from the page, and show it |
+```text
+[OPEN THE BOOK] -> cut the cards -> find the card -> answer + show the page -> grade both
+```
 
-## New words
+**Three steps today:**
 
-| Word | Plain words |
-|---|---|
-| **RAG** | Find first, then answer |
-| **Retrieval** | Finding the right text |
-| **Grounded** | Based on a source |
-| **Hallucination** | A made-up answer that sounds real |
+1. Find the right page
+2. Give it to the model
+3. Answer from the page, and show it
 
 ## Your 20 minutes
 
@@ -43,9 +41,11 @@ show you the page.
 
 Our practice company is Blue Kite Bikes. It isn't real, so no model has ever read its handbook. Ask about a rule anyway:
 
+**Guess first:** the model has never read this handbook. Will it say so?
+
 <!-- run -->
 ```bash
-python stage-1/lesson-1-1/demo/ask.py
+python lesson-01-closed-book-open-book/demo/ask.py
 ```
 
 **You should see:**
@@ -60,6 +60,16 @@ It's not lying. It was asked for a likely sentence, and it gave one.
 
 *(Our model is a small pretend one, so the lab is free. Real models do this too.)*
 
+## New words
+
+| Word | Plain words |
+|---|---|
+| **RAG** | Find first, then answer |
+| **Retrieval** | Finding the right text |
+| **Grounded** | Based on a source |
+
+One more, for later in this lesson: **Hallucination**: a made-up answer that sounds real.
+
 ## 2. Find, Then Answer (4 min)
 
 Here are the three steps on one drawing:
@@ -73,9 +83,11 @@ That's all RAG is. Later you'll build each box. Today, **you** are the librarian
 
 Look at one page:
 
+**Guess first:** which lines on this page would you never need for an answer?
+
 <!-- run -->
 ```bash
-python stage-1/lesson-1-1/demo/show_page.py 7
+python lesson-01-closed-book-open-book/demo/show_page.py 7
 ```
 
 **You should see:**
@@ -109,7 +121,7 @@ A new vacation rule? With RAG, you change one page. The next answer is right.
 
 You already ran the demo with no page. Now open the book:
 
-1. Open `stage-1/lesson-1-1/demo/ask.py`.
+1. Open `lesson-01-closed-book-open-book/demo/ask.py`.
 2. Change `GIVE_PAGE = False` to `GIVE_PAGE = True`. Save, and run it.
 
 **You should see:**
@@ -128,7 +140,7 @@ Copy the half-done file:
 
 | Mac · Linux | Windows (PowerShell) |
 |---|---|
-| `cp stage-1/lesson-1-1/practice/pages.json my-work/` | `Copy-Item stage-1/lesson-1-1/practice/pages.json my-work/` |
+| `cp lesson-01-closed-book-open-book/practice/pages.json my-work/` | `Copy-Item lesson-01-closed-book-open-book/practice/pages.json my-work/` |
 
 The five questions are in `data/by_hand.json`. For each one, find the page in `data/handbook.txt` that answers it. In VS Code,
 **Ctrl+F** (Mac: **Cmd+F**) searches the file.
@@ -146,14 +158,14 @@ One finished line looks like this:
 
 ## Checkpoint
 
-| Mac · Linux | Windows, or no `make` |
+| Mac and Windows | Shortcut, if you have `make` |
 |---|---|
-| `make my-check LESSON=1.1` | `python course.py my-check 1.1` |
+| `python course.py my-check 1` | `make my-check LESSON=1` |
 
 **You should see:**
 
 ```text
-Lesson 1.1 - Closed Book, Open Book
+Lesson 1 - Closed Book, Open Book
   Score: 3 / 3
 ```
 
@@ -161,11 +173,11 @@ If something is off, it gives you a hint. It never shows the answer.
 
 ## Stuck?
 
-| You see | Do this |
-|---|---|
-| "needs all five questions" | A gap may still be there, or a comma is missing. VS Code marks the bad line in red |
-| "Look again at question 2" | Search for the code itself, not the word "cost" |
-| "Each quote must be copied exactly" | Copy and paste it from the file |
+| You see | What it means | Do this |
+|---|---|---|
+| "needs all five questions" | The file is unfinished, or it isn't valid JSON | A gap may still be there, or a comma is missing. VS Code marks the bad line in red |
+| "Look again at question 2" | That page doesn't hold the answer | Search for the code itself, not the word "cost" |
+| "Each quote must be copied exactly" | The quote differs from the page | Copy and paste it from the file |
 
 ## Self-check
 
@@ -187,7 +199,7 @@ Ask a friend a question about your week. Then let them look at your calendar, an
 
 **You did RAG by hand.** Next: cut the book into pages.
 
-Go to **[Lesson 1.2: Cut the Book Into Cards](../../stage-1/lesson-1-2/README.md)**.
+Go to **[Lesson 2: Cut the Book Into Cards](../lesson-02-cut-the-book-into-cards/README.md)**.
 
 ---
 

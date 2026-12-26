@@ -17,11 +17,11 @@ You don't need to know the topic to help someone learn it. You need to ask good 
 
 | Lesson | Ask |
 |:-:|---|
-| 1.1 | When did you last look something up instead of guessing? What made you check? |
-| 1.2 | If you cut your favorite recipe into cards, where would you cut? |
-| 2.1 | What other words mean "time off"? How would a computer know? |
-| 2.2 | Who do you trust more: someone who always answers, or someone who says "I don't know"? |
-| 3.1 | The answer is wrong. How do you find out who made the mistake? |
+| 1 | When did you last look something up instead of guessing? What made you check? |
+| 2 | If you cut your favorite recipe into cards, where would you cut? |
+| 3 | What other words mean "time off"? How would a computer know? |
+| 4 | Who do you trust more: someone who always answers, or someone who says "I don't know"? |
+| 5 | The answer is wrong. How do you find out who made the mistake? |
 
 ## The membership
 

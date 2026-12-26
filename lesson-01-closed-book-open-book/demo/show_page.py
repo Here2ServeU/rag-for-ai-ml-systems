@@ -1,4 +1,4 @@
-"""Print one page of the handbook: python stage-1/lesson-1-1/demo/show_page.py 7"""
+"""Print one page of the handbook: python lesson-01-closed-book-open-book/demo/show_page.py 7"""
 import re
 import sys
 

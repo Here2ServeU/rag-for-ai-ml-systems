@@ -126,9 +126,9 @@ def check_scores(work):
 
 
 LESSONS = {
-    "1.1": ("Closed Book, Open Book", "answer from the right page, and show it", ["pages.json"], check_pages),
-    "1.2": ("Cut the Book Into Cards", "cut a document into labeled cards", ["cut_cards.py"], check_cut),
-    "2.1": ("Search by Meaning", "find the right card by meaning and by word", ["search.py"], check_search),
-    "2.2": ("Answer With a Source", "answer with a source, or say I don't know", ["helper.py"], check_helper),
-    "3.1": ("Is It Really Right?", "score the search and the answer apart", ["score_helper.py"], check_scores),
+    "1": ("Closed Book, Open Book", "answer from the right page, and show it", ["pages.json"], check_pages),
+    "2": ("Cut the Book Into Cards", "cut a document into labeled cards", ["cut_cards.py"], check_cut),
+    "3": ("Search by Meaning", "find the right card by meaning and by word", ["search.py"], check_search),
+    "4": ("Answer With a Source", "answer with a source, or say I don't know", ["helper.py"], check_helper),
+    "5": ("Is It Really Right?", "score the search and the answer apart", ["score_helper.py"], check_scores),
 }

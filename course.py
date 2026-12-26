@@ -2,15 +2,15 @@
 """The course helper. `make check` and `python course.py check` do the same thing.
 
   python course.py check          the course itself works on this computer
-  python course.py my-check       score your own work (add a lesson number to score just one: my-check 1.1)
+  python course.py my-check       score your own work (add a lesson number to score just one: my-check 1)
   python course.py ready          have you finished every lab?
-  python course.py catch-up 2.1   copy the finished work from the lessons before 2.1 into a new folder
+  python course.py catch-up 3   copy the finished work from the lessons before 3 into a new folder
 """
 import shutil
 import subprocess
 import sys
 
-from lab.base import ROOT, installed, pins, score
+from lab.base import ROOT, folder_name, installed, pins, score
 from lab.checks import LESSONS, NEXT
 
 WORK = ROOT / "my-work"
@@ -71,16 +71,16 @@ def ready(work=WORK):
 
 
 def catch_up(lesson=""):
-    if lesson not in LESSONS or lesson == "1.1":
-        sys.exit("error: add the lesson you want to start, like: python course.py catch-up 2.1")
-    folder = ROOT / "catch-up" / f"before-lesson-{lesson.replace('.', '-')}"
+    if lesson not in LESSONS or lesson == "1":
+        sys.exit("error: add the lesson you want to start, like: python course.py catch-up 3")
+    folder = ROOT / "catch-up" / f"before-lesson-{lesson}"
     if folder.exists():
         sys.exit(f"error: {folder.relative_to(ROOT)} is already there. Nothing was changed.")
     folder.mkdir(parents=True)
     for number in LESSONS:
         if number == lesson:
             break
-        shutil.copytree(ROOT / "solutions" / f"lesson-{number.replace('.', '-')}", folder, dirs_exist_ok=True)
+        shutil.copytree(ROOT / "solutions" / folder_name(number), folder, dirs_exist_ok=True)
     print(f"Copied the finished work to {folder.relative_to(ROOT).as_posix()}. Your my-work folder is unchanged.")
 
 

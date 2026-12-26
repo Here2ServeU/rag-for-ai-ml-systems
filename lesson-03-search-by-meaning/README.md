@@ -1,32 +1,29 @@
-# Lesson 2.1: Search by Meaning
+# Lesson 3: Search by Meaning
 
-**Stage 2: Find the Right Page** · 25 minutes · free and offline, on your own computer
+25 minutes · free and offline, on your own computer
 
 > **Core idea:** Close in meaning, close on the map.
 
+**Before you start:** look for `(.venv)` at the start of your prompt. Not there? [Turn on your box](../START-HERE.md#turn-on-your-box).
 **Remember this?** Why let cards overlap? *(So an idea is not cut in two.)*
+Every command works on Mac and Windows, typed exactly as written, from the course folder.
 
 ## The story
 
 You ask the librarian for "time off." The book says "vacation leave." A word search misses it. The librarian
 knows they mean the same thing.
 
-## The three steps
+**Your station:** the third one. You **find the right card**.
 
-| Step | What you do |
-|---|---|
-| **1.** | Turn each card into numbers |
-| **2.** | Turn the question into numbers |
-| **3.** | Take the closest cards |
+```text
+open the book -> cut the cards -> [FIND THE CARD] -> answer + show the page -> grade both
+```
 
-## New words
+**Three steps today:**
 
-| Word | Plain words |
-|---|---|
-| **Embedding** | Numbers that hold meaning |
-| **Vector database** | Storage that finds close meanings |
-| **Top-k** | How many cards you take |
-| **Hybrid search** | Search by word and by meaning |
+1. Turn each card into numbers
+2. Turn the question into numbers
+3. Take the closest cards
 
 ## Your 25 minutes
 
@@ -44,9 +41,11 @@ knows they mean the same thing.
 An **embedding** turns text into numbers. Texts with close meanings get close numbers. Think of a map where words that belong
 together live on the same street.
 
+**Guess first:** which words will sit next to "time off"?
+
 <!-- run -->
 ```bash
-python stage-2/lesson-2-1/demo/word_map.py
+python lesson-03-search-by-meaning/demo/word_map.py
 ```
 
 **You should see:**
@@ -64,13 +63,25 @@ riding      helmet
 Our map has nine streets, and we typed them in by hand. Open `lab/embed.py` to see. A real embedding model learned its map
 from huge amounts of text, with hundreds of directions or more.
 
+## New words
+
+| Word | Plain words |
+|---|---|
+| **Embedding** | Numbers that hold meaning |
+| **Vector database** | Storage that finds close meanings |
+| **Top-k** | How many cards you take |
+
+One more, for later in this lesson: **Hybrid search**: search by word and by meaning.
+
 ## 2. Search the Cards (5 min)
 
 You ask for "time off". The handbook says "vacation leave". A word search finds nothing. A meaning search does:
 
+**Guess first:** how many cards hold the exact words "time off"?
+
 <!-- run -->
 ```bash
-python stage-2/lesson-2-1/demo/top3.py
+python lesson-03-search-by-meaning/demo/top3.py
 ```
 
 **You should see:**
@@ -115,7 +126,7 @@ Search for a code by meaning only:
 
 <!-- run -->
 ```bash
-python stage-2/lesson-2-1/demo/codes.py
+python lesson-03-search-by-meaning/demo/codes.py
 ```
 
 **You should see:**
@@ -128,7 +139,7 @@ python stage-2/lesson-2-1/demo/codes.py
 
 Every card scores zero. The search is blind here.
 
-1. Open `stage-2/lesson-2-1/demo/codes.py`. Change `USE_WORDS = False` to `USE_WORDS = True`. Save, and run it.
+1. Open `lesson-03-search-by-meaning/demo/codes.py`. Change `USE_WORDS = False` to `USE_WORDS = True`. Save, and run it.
 2. The repair card jumps to 1.00.
 
 Put `False` back when you're done.
@@ -137,11 +148,11 @@ Put `False` back when you're done.
 
 **Your job:** Build a small local search over your cards.
 
-Copy the half-done file. It uses your `my-work/cut_cards.py` from Lesson 1.2.
+Copy the half-done file. It uses your `my-work/cut_cards.py` from Lesson 2.
 
 | Mac · Linux | Windows (PowerShell) |
 |---|---|
-| `cp stage-2/lesson-2-1/practice/search.py my-work/` | `Copy-Item stage-2/lesson-2-1/practice/search.py my-work/` |
+| `cp lesson-03-search-by-meaning/practice/search.py my-work/` | `Copy-Item lesson-03-search-by-meaning/practice/search.py my-work/` |
 
 Open `my-work/search.py`, and fill the three gaps:
 
@@ -157,14 +168,14 @@ python my-work/search.py
 
 ## Checkpoint
 
-| Mac · Linux | Windows, or no `make` |
+| Mac and Windows | Shortcut, if you have `make` |
 |---|---|
-| `make my-check LESSON=2.1` | `python course.py my-check 2.1` |
+| `python course.py my-check 3` | `make my-check LESSON=3` |
 
 **You should see:**
 
 ```text
-Lesson 2.1 - Search by Meaning
+Lesson 3 - Search by Meaning
   Score: 3 / 3
 ```
 
@@ -174,12 +185,12 @@ The checker runs 20 test questions from `data/golden.json`. The right page must 
 
 ## Stuck?
 
-| You see | Do this |
-|---|---|
-| `No module named 'cut_cards'` | Finish Lesson 1.2 first, or run `python course.py catch-up 2.1` and copy the file |
-| `NameError: name '____' is not defined` | A gap is still there. Search the file for `____` |
-| "product codes must work" | You need both scores in gap 2 |
-| "Return exactly k cards" | `scored[:k]` keeps the first k. Don't type a 3 |
+| You see | What it means | Do this |
+|---|---|---|
+| `No module named 'cut_cards'` | Your file from the last lesson is missing | Finish Lesson 2 first, or run `python course.py catch-up 3` and copy the file |
+| `NameError: name '____' is not defined` | Python met a gap you haven't filled | Search the file for `____` |
+| "product codes must work" | You're only using one of the two scores | You need both scores in gap 2 |
+| "Return exactly k cards" | The number of cards is fixed | `scored[:k]` keeps the first k. Don't type a 3 |
 
 ## Self-check
 
@@ -201,7 +212,7 @@ Play librarian. They ask for something in odd words, and you say which "street" 
 
 **You can find the page.** Next: answer from it and show it.
 
-Go to **[Lesson 2.2: Answer With a Source](../../stage-2/lesson-2-2/README.md)**.
+Go to **[Lesson 4: Answer With a Source](../lesson-04-answer-with-a-source/README.md)**.
 
 ---
 

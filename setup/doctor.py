@@ -23,4 +23,4 @@ line(Path("course.py").exists(), "You're in the course folder", "Run: cd rag-for
 for tool in EXTRA:
     line(shutil.which(tool) is not None, tool, f"Install {tool}. The link is in START-HERE.md.")
 print("\nVS Code can't be checked from here. If it opens, it's fine.")
-sys.exit("\nFix the lines above, then run this again." if problems else print("\nAll set. Open stage-1/lesson-1-1/README.md"))
+sys.exit("\nFix the lines above, then run this again." if problems else print("\nAll set. Open lesson-01-closed-book-open-book/README.md"))
