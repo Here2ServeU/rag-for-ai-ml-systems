@@ -1,4 +1,4 @@
-"""Find the right cards by meaning, and by exact words. It uses your cut_cards.py from Lesson 1.2."""
+"""Find the right cards by meaning, and by exact words. It uses your cut_cards.py from Lesson 2."""
 import sys; sys.path.insert(0, ".")  # find the lab folder
 
 from cut_cards import load

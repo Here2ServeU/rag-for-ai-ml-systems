@@ -1,31 +1,29 @@
-# Lesson 3.1: Is It Really Right?
+# Lesson 5: Is It Really Right?
 
-**Stage 3: Test It & make ready** · 25 minutes · free and offline, on your own computer
+25 minutes · free and offline, on your own computer
 
 > **Core idea:** Test the librarian and the reader apart.
 
+**Before you start:** look for `(.venv)` at the start of your prompt. Not there? [Turn on your box](../START-HERE.md#turn-on-your-box).
 **Remember this?** Is a citation proof? *(No. Check that the page really says it.)*
+Every command works on Mac and Windows, typed exactly as written, from the course folder.
 
 ## The story
 
 The answer is wrong. Did the librarian bring the wrong book, or did the reader misread it? You can't fix it
 until you know.
 
-## The three steps
+**Your station:** the fifth one. You **grade the search and the answer**.
 
-| Step | What you do |
-|---|---|
-| **1.** | Score the search |
-| **2.** | Score the answer |
-| **3.** | Refresh the book |
+```text
+open the book -> cut the cards -> find the card -> answer + show the page -> [GRADE BOTH]
+```
 
-## New words
+**Three steps today:**
 
-| Word | Plain words |
-|---|---|
-| **Recall at k** | How often the right card is in the top results |
-| **Faithful** | The answer matches the card |
-| **Stale** | Out of date |
+1. Score the search
+2. Score the answer
+3. Refresh the book
 
 ## Your 25 minutes
 
@@ -42,9 +40,11 @@ until you know.
 
 An answer is wrong. Before you fix anything, find out who made the mistake.
 
+**Guess first:** the answer is wrong. Who made the mistake, the librarian or the reader?
+
 <!-- run -->
 ```bash
-python stage-3/lesson-3-1/demo/two_scores.py
+python lesson-05-is-it-really-right/demo/two_scores.py
 ```
 
 **You should see:**
@@ -61,6 +61,14 @@ found the right page, read it well -> nothing to fix
 | **Answer score** | Does the answer match the card? | An answer that does is **faithful** |
 
 If the search is bad, a better model won't help. If the reader is bad, more cards won't help.
+
+## New words
+
+| Word | Plain words |
+|---|---|
+| **Recall at k** | How often the right card is in the top results |
+| **Faithful** | The answer matches the card |
+| **Stale** | Out of date |
 
 ## 2. A Small Golden Set (4 min)
 
@@ -96,7 +104,7 @@ Two vacation rules sit side by side. Which one wins?
 
 <!-- run -->
 ```bash
-python stage-3/lesson-3-1/demo/old_rule.py
+python lesson-05-is-it-really-right/demo/old_rule.py
 ```
 
 **You should see:**
@@ -107,7 +115,7 @@ Staff get 12 days of vacation leave each year. (2023-02-01)
 
 The old rule won, because its words fit the question better. It's three years out of date.
 
-1. Open `stage-3/lesson-3-1/demo/old_rule.py`. Change `KEEP_OLD = True` to `KEEP_OLD = False`. Save, and run it.
+1. Open `lesson-05-is-it-really-right/demo/old_rule.py`. Change `KEEP_OLD = True` to `KEEP_OLD = False`. Save, and run it.
 2. Now it says 18 days, from 2026.
 
 Put `True` back when you're done.
@@ -120,7 +128,7 @@ Copy the half-done file. It uses your three files from before.
 
 | Mac · Linux | Windows (PowerShell) |
 |---|---|
-| `cp stage-3/lesson-3-1/practice/score_helper.py my-work/` | `Copy-Item stage-3/lesson-3-1/practice/score_helper.py my-work/` |
+| `cp lesson-05-is-it-really-right/practice/score_helper.py my-work/` | `Copy-Item lesson-05-is-it-really-right/practice/score_helper.py my-work/` |
 
 Open `my-work/score_helper.py`, and fill the three gaps:
 
@@ -139,14 +147,14 @@ know what made the difference.
 
 ## Checkpoint
 
-| Mac · Linux | Windows, or no `make` |
+| Mac and Windows | Shortcut, if you have `make` |
 |---|---|
-| `make my-check LESSON=3.1` | `python course.py my-check 3.1` |
+| `python course.py my-check 5` | `make my-check LESSON=5` |
 
 **You should see:**
 
 ```text
-Lesson 3.1 - Is It Really Right?
+Lesson 5 - Is It Really Right?
   Score: 3 / 3
 ```
 
@@ -162,12 +170,12 @@ Every line should say `[OK]`.
 
 ## Stuck?
 
-| You see | Do this |
-|---|---|
-| `No module named 'helper'` | Finish Lesson 2.2 first, or run `python course.py catch-up 3.1` and copy the files |
-| `NameError: name '____' is not defined` | A gap is still there. Search the file for `____` |
-| `TypeError: 'in <string>' requires string` | `answer( )` gives back a dictionary. Ask for its `"answer"` |
-| "freshen should drop only the older cards" | Compare with the newest date **for that title**, not with one fixed date |
+| You see | What it means | Do this |
+|---|---|---|
+| `No module named 'helper'` | Your file from the last lesson is missing | Finish Lesson 4 first, or run `python course.py catch-up 5` and copy the files |
+| `NameError: name '____' is not defined` | Python met a gap you haven't filled | Search the file for `____` |
+| `TypeError: 'in <string>' requires string` | You're searching inside a dictionary, not text | `answer( )` gives back a dictionary. Ask for its `"answer"` |
+| "freshen should drop only the older cards" | A current rule was dropped too | Compare with the newest date **for that title**, not with one fixed date |
 
 ## Self-check
 
@@ -189,7 +197,7 @@ Tell them about the two vacation rules. Then ask: "Whose mistake was it, the lib
 
 **You built a helper you can trust more.** Next: AI Agents, or MLOps.
 
-Bring your own project to the **[capstone](../../docs/CAPSTONE.md)**.
+Bring your own project to the **[capstone](../docs/CAPSTONE.md)**.
 
 ---
 

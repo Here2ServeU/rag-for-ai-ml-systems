@@ -1,31 +1,29 @@
-# Lesson 1.2: Cut the Book Into Cards
+# Lesson 2: Cut the Book Into Cards
 
-**Stage 1: Give It the Book** · 25 minutes · free and offline, on your own computer
+25 minutes · free and offline, on your own computer
 
 > **Core idea:** Too big is noise. Too small is nonsense.
 
+**Before you start:** look for `(.venv)` at the start of your prompt. Not there? [Turn on your box](../START-HERE.md#turn-on-your-box).
 **Remember this?** Does RAG change the model itself? *(No. It changes what the model reads.)*
+Every command works on Mac and Windows, typed exactly as written, from the course folder.
 
 ## The story
 
 You copy a recipe onto cards. If one card holds the whole book, you can't find anything. If each card holds
 three words, you can't cook.
 
-## The three steps
+**Your station:** the second one. You **cut the book into cards**.
 
-| Step | What you do |
-|---|---|
-| **1.** | Clean the text |
-| **2.** | Cut it into cards |
-| **3.** | Label each card with its source |
+```text
+open the book -> [CUT THE CARDS] -> find the card -> answer + show the page -> grade both
+```
 
-## New words
+**Three steps today:**
 
-| Word | Plain words |
-|---|---|
-| **Chunk** | One card of text |
-| **Overlap** | A few lines shared by two cards |
-| **Metadata** | Labels such as title, page, and date |
+1. Clean the text
+2. Cut it into cards
+3. Label each card with its source
 
 ## Your 25 minutes
 
@@ -43,9 +41,11 @@ three words, you can't cook.
 Every page of the handbook has the same menu and the same footer. If you keep them, all your cards look alike, and the search
 gets confused. So clean first.
 
+**Guess first:** what repeats on every page?
+
 <!-- run -->
 ```bash
-python stage-1/lesson-1-2/demo/clean.py
+python lesson-02-cut-the-book-into-cards/demo/clean.py
 ```
 
 **You should see:**
@@ -59,13 +59,23 @@ It counts each line. A line that shows up on all ten pages is junk.
 
 **Guess first, next time:** what repeats on the pages you use every day?
 
+## New words
+
+| Word | Plain words |
+|---|---|
+| **Chunk** | One card of text |
+| **Overlap** | A few lines shared by two cards |
+| **Metadata** | Labels such as title, page, and date |
+
 ## 2. Pick a Size (5 min)
 
 A **chunk** is one card of text. How big should it be? Try one page, cut three ways:
 
+**Guess first:** which size gives a card that makes sense alone?
+
 <!-- run -->
 ```bash
-python stage-1/lesson-1-2/demo/sizes.py
+python lesson-02-cut-the-book-into-cards/demo/sizes.py
 ```
 
 **You should see:**
@@ -82,7 +92,7 @@ size 100: 1 cards. The first one: 'Ask your manager two weeks before you go. You
 | **Too big** (the whole book) | The answer is in there somewhere, with everything else |
 | **About right** | One card holds one idea |
 
-There's no perfect number. Start with a few sentences, then test. You'll score it in Lesson 3.1.
+There's no perfect number. Start with a few sentences, then test. You'll score it in Lesson 5.
 
 **Overlap** means the next card starts with the last line of the card before it. An idea that sits on the cut is safe in both.
 
@@ -110,7 +120,7 @@ A table is one idea. Cut it in half, and see what happens:
 
 <!-- run -->
 ```bash
-python stage-1/lesson-1-2/demo/half_table.py
+python lesson-02-cut-the-book-into-cards/demo/half_table.py
 ```
 
 **You should see:**
@@ -121,7 +131,7 @@ the reader picked: | Code | Repair | Price |
 
 You asked about **BK-310**. It showed you BK-204, with the wrong price. The right row landed on another card.
 
-1. Open `stage-1/lesson-1-2/demo/half_table.py`. Change `KEEP_WHOLE = False` to `KEEP_WHOLE = True`. Save, and run it.
+1. Open `lesson-02-cut-the-book-into-cards/demo/half_table.py`. Change `KEEP_WHOLE = False` to `KEEP_WHOLE = True`. Save, and run it.
 2. Now the reader picks the BK-310 row, at $40.
 
 Put `False` back when you're done.
@@ -134,7 +144,7 @@ Copy the half-done file:
 
 | Mac · Linux | Windows (PowerShell) |
 |---|---|
-| `cp stage-1/lesson-1-2/practice/cut_cards.py my-work/` | `Copy-Item stage-1/lesson-1-2/practice/cut_cards.py my-work/` |
+| `cp lesson-02-cut-the-book-into-cards/practice/cut_cards.py my-work/` | `Copy-Item lesson-02-cut-the-book-into-cards/practice/cut_cards.py my-work/` |
 
 Open `my-work/cut_cards.py`, and fill the gaps:
 
@@ -150,14 +160,14 @@ python my-work/cut_cards.py
 
 ## Checkpoint
 
-| Mac · Linux | Windows, or no `make` |
+| Mac and Windows | Shortcut, if you have `make` |
 |---|---|
-| `make my-check LESSON=1.2` | `python course.py my-check 1.2` |
+| `python course.py my-check 2` | `make my-check LESSON=2` |
 
 **You should see:**
 
 ```text
-Lesson 1.2 - Cut the Book Into Cards
+Lesson 2 - Cut the Book Into Cards
   Score: 3 / 3
 ```
 
@@ -165,12 +175,12 @@ If something is off, it gives you a hint. It never shows the answer.
 
 ## Stuck?
 
-| You see | Do this |
-|---|---|
-| `NameError: name '____' is not defined` | A gap is still there. Search the file for `____` |
-| `AttributeError: 'NoneType' object has no attribute 'groups'` | The menu line is still there, so the date isn't on the second line. Check gap 1 |
-| "Each new card should start with the last line" | `now[-1]` is the last item in a list |
-| "its page as a number" | `number` is text. `int( )` turns it into a number |
+| You see | What it means | Do this |
+|---|---|---|
+| `NameError: name '____' is not defined` | Python met a gap you haven't filled | Search the file for `____` |
+| `AttributeError: 'NoneType' object has no attribute 'groups'` | The search for the date found nothing | The menu line is still there, so the date isn't on the second line. Check gap 1 |
+| "Each new card should start with the last line" | The new card starts from zero | `now[-1]` is the last item in a list |
+| "its page as a number" | The label is text, not a number | `number` is text. `int( )` turns it into a number |
 
 ## Self-check
 
@@ -192,7 +202,7 @@ Cut a real page of text into cards with scissors or a pen. Where was it hard to 
 
 **Your cards are ready.** Next: find one by meaning.
 
-Go to **[Lesson 2.1: Search by Meaning](../../stage-2/lesson-2-1/README.md)**.
+Go to **[Lesson 3: Search by Meaning](../lesson-03-search-by-meaning/README.md)**.
 
 ---
 

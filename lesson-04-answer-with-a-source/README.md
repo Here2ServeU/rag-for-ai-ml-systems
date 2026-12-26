@@ -1,31 +1,29 @@
-# Lesson 2.2: Answer With a Source
+# Lesson 4: Answer With a Source
 
-**Stage 2: Find the Right Page** · 25 minutes · free and offline, on your own computer
+25 minutes · free and offline, on your own computer
 
 > **Core idea:** No page, no answer.
 
+**Before you start:** look for `(.venv)` at the start of your prompt. Not there? [Turn on your box](../START-HERE.md#turn-on-your-box).
 **Remember this?** What must match between cards and questions? *(The same embedding model.)*
+Every command works on Mac and Windows, typed exactly as written, from the course folder.
 
 ## The story
 
 A good shop worker does not guess. They say, "It is on page 12. Let me show you." And if it is not in the
 book, they say so.
 
-## The three steps
+**Your station:** the fourth one. You **answer, and show the page**.
 
-| Step | What you do |
-|---|---|
-| **1.** | Give it only the cards you found |
-| **2.** | Ask for the source with each claim |
-| **3.** | Let it say "I don't know." |
+```text
+open the book -> cut the cards -> find the card -> [ANSWER + SHOW THE PAGE] -> grade both
+```
 
-## New words
+**Three steps today:**
 
-| Word | Plain words |
-|---|---|
-| **Citation** | Where the answer came from |
-| **Refusal** | Saying the answer is not there |
-| **Access rule** | Who may read which card |
+1. Give it only the cards you found
+2. Ask for the source with each claim
+3. Let it say "I don't know."
 
 ## Your 25 minutes
 
@@ -42,9 +40,11 @@ book, they say so.
 
 Now the model gets three things, in this order: the rules, the cards you found, then the question.
 
+**Guess first:** what should the model read first, the rules or the question?
+
 <!-- run -->
 ```bash
-python stage-2/lesson-2-2/demo/answer_prompt.py
+python lesson-04-answer-with-a-source/demo/answer_prompt.py
 ```
 
 **You should see:**
@@ -63,13 +63,23 @@ Look at the first rule: **only from the cards**. Without it, the model may mix i
 
 And look at the last rule. If you never allow "I don't know", you'll always get an answer, even when there isn't one.
 
+## New words
+
+| Word | Plain words |
+|---|---|
+| **Citation** | Where the answer came from |
+| **Refusal** | Saying the answer is not there |
+| **Access rule** | Who may read which card |
+
 ## 2. Show the Page (4 min)
 
 A **citation** says where the answer came from. It lets a person check in ten seconds. But a citation is a promise, not proof:
 
+**Guess first:** two claims point to page 4. Are both really there?
+
 <!-- run -->
 ```bash
-python stage-2/lesson-2-2/demo/check_source.py
+python lesson-04-answer-with-a-source/demo/check_source.py
 ```
 
 **You should see:**
@@ -88,9 +98,11 @@ The second claim names a real page. The page just doesn't say it. So check two t
 
 Page 8 is for managers. What if a new helper asks about it?
 
+**Guess first:** will the new helper see page 8?
+
 <!-- run -->
 ```bash
-python stage-2/lesson-2-2/demo/who_may_read.py
+python lesson-04-answer-with-a-source/demo/who_may_read.py
 ```
 
 **You should see:**
@@ -127,7 +139,7 @@ Copy the half-done file. It uses your `cut_cards.py` and `search.py`.
 
 | Mac · Linux | Windows (PowerShell) |
 |---|---|
-| `cp stage-2/lesson-2-2/practice/helper.py my-work/` | `Copy-Item stage-2/lesson-2-2/practice/helper.py my-work/` |
+| `cp lesson-04-answer-with-a-source/practice/helper.py my-work/` | `Copy-Item lesson-04-answer-with-a-source/practice/helper.py my-work/` |
 
 Open `my-work/helper.py`, and fill the three gaps:
 
@@ -144,14 +156,14 @@ because you asked as a regular user.
 
 ## Checkpoint
 
-| Mac · Linux | Windows, or no `make` |
+| Mac and Windows | Shortcut, if you have `make` |
 |---|---|
-| `make my-check LESSON=2.2` | `python course.py my-check 2.2` |
+| `python course.py my-check 4` | `make my-check LESSON=4` |
 
 **You should see:**
 
 ```text
-Lesson 2.2 - Answer With a Source
+Lesson 4 - Answer With a Source
   Score: 3 / 3
 ```
 
@@ -161,12 +173,12 @@ The checker asks 17 questions, two trick questions, and the pay question as two 
 
 ## Stuck?
 
-| You see | Do this |
-|---|---|
-| `No module named 'search'` | Finish Lesson 2.1 first, or run `python course.py catch-up 2.2` and copy the files |
-| `NameError: name '____' is not defined` | A gap is still there. Search the file for `____` |
-| It answers the wifi question | Compare the card's score with `BAR` in gap 2 |
-| Managers can't see page 8 | Managers read every card. Use `or` in gap 1 |
+| You see | What it means | Do this |
+|---|---|---|
+| `No module named 'search'` | Your file from the last lesson is missing | Finish Lesson 3 first, or run `python course.py catch-up 4` and copy the files |
+| `NameError: name '____' is not defined` | Python met a gap you haven't filled | Search the file for `____` |
+| It answers the wifi question | A weak match counts as an answer | Compare the card's score with `BAR` in gap 2 |
+| Managers can't see page 8 | The rule blocks everyone | Managers read every card. Use `or` in gap 1 |
 
 ## Self-check
 
@@ -188,7 +200,7 @@ Ask them three questions about a book on the table. One of them shouldn't be in 
 
 **Your helper shows its work.** Next: find out how good it is.
 
-Go to **[Lesson 3.1: Is It Really Right?](../../stage-3/lesson-3-1/README.md)**.
+Go to **[Lesson 5: Is It Really Right?](../lesson-05-is-it-really-right/README.md)**.
 
 ---
 

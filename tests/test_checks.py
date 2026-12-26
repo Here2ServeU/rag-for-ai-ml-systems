@@ -4,7 +4,7 @@ import shutil
 import pytest
 
 import course
-from lab.base import ROOT, installed, pins, score
+from lab.base import ROOT, folder_name, installed, pins, score
 from lab.checks import LESSONS
 from tests.wrong_answers import WRONG
 
@@ -31,8 +31,7 @@ def test_a_blank_desk_is_not_started(tmp_path, lesson):
 
 @pytest.mark.parametrize("lesson", list(LESSONS))
 def test_untouched_starters_do_not_pass(desk, lesson):
-    a, b = lesson.split(".")
-    practice = ROOT / f"stage-{a}/lesson-{a}-{b}/practice"
+    practice = ROOT / folder_name(lesson) / "practice"
     shutil.copytree(practice, desk, dirs_exist_ok=True)
     assert not all(points(score(LESSONS, lesson, desk)))
 
